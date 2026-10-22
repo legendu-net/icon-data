@@ -49,7 +49,7 @@ __icon_handle_go_custom_completion()
     local out requestComp lastParam lastChar comp directive args
 
     # Prepare the command to request completions for the program.
-    # Calling ${words[0]} instead of directly icon allows to handle aliases
+    # Calling ${words[0]} instead of directly icon allows handling aliases
     args=("${words[@]:1}")
     # Disable ActiveHelp which is not supported for bash completion v1
     requestComp="ICON_ACTIVE_HELP=0 ${words[0]} __completeNoDesc ${args[*]}"
@@ -376,11 +376,46 @@ _icon_alacritty()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("--yes")
     flags+=("-y")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_arrowdb()
+{
+    last_command="icon_arrowdb"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--extra-pip-options=")
+    two_word_flags+=("--extra-pip-options")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--python=")
+    two_word_flags+=("--python")
+    flags+=("--uninstall")
+    flags+=("-u")
+    flags+=("--user")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -403,8 +438,10 @@ _icon_atuin()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("--yes")
     flags+=("-y")
@@ -430,8 +467,10 @@ _icon_bash_it()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
 
     must_have_one_flag=()
@@ -455,8 +494,10 @@ _icon_bytehound()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("-u")
 
@@ -490,6 +531,58 @@ _icon_completion()
     noun_aliases=()
 }
 
+_icon_data()
+{
+    last_command="icon_data"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--force")
+    flags+=("--git-url=")
+    two_word_flags+=("--git-url")
+    two_word_flags+=("-g")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_deno()
+{
+    last_command="icon_deno"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("-u")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
 _icon_docker()
 {
     last_command="icon_docker"
@@ -506,8 +599,10 @@ _icon_docker()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("-u")
     flags+=("--user-to-docker=")
@@ -561,6 +656,35 @@ _icon_download_github_release()
     noun_aliases=()
 }
 
+_icon_dropbox()
+{
+    last_command="icon_dropbox"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("--yes")
+    flags+=("-y")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
 _icon_firenvim()
 {
     last_command="icon_firenvim"
@@ -575,10 +699,13 @@ _icon_firenvim()
     flags_with_completion=()
     flags_completion=()
 
+    flags+=("--brew")
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
 
     must_have_one_flag=()
@@ -602,12 +729,13 @@ _icon_fish()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
-    flags+=("--version=")
-    two_word_flags+=("--version")
-    two_word_flags+=("-v")
+    flags+=("--yes")
+    flags+=("-y")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -630,17 +758,45 @@ _icon_ganymede()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--extra-pip-options=")
     two_word_flags+=("--extra-pip-options")
     flags+=("--install")
     flags+=("-i")
-    flags+=("--profile-dir=")
-    two_word_flags+=("--profile-dir")
+    flags+=("--no-backup")
     flags+=("--python=")
     two_word_flags+=("--python")
-    flags+=("--sudo")
     flags+=("--uninstall")
     flags+=("--user")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_ghostty()
+{
+    last_command="icon_ghostty"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("--yes")
+    flags+=("-y")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -665,6 +821,7 @@ _icon_git()
     flags+=("-a")
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--dest-dir=")
     two_word_flags+=("--dest-dir")
     two_word_flags+=("-d")
@@ -676,15 +833,10 @@ _icon_git()
     flags+=("--lang=")
     two_word_flags+=("--lang")
     two_word_flags+=("-l")
+    flags+=("--no-backup")
     flags+=("--proxy=")
     two_word_flags+=("--proxy")
     flags+=("--uninstall")
-    flags+=("--user-email=")
-    two_word_flags+=("--user-email")
-    two_word_flags+=("-e")
-    flags+=("--user-name=")
-    two_word_flags+=("--user-name")
-    two_word_flags+=("-n")
     flags+=("--yes")
     flags+=("-y")
 
@@ -709,10 +861,41 @@ _icon_golang()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("-u")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_gopass()
+{
+    last_command="icon_gopass"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("--yes")
+    flags+=("-y")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -735,8 +918,10 @@ _icon_helix()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("--yes")
     flags+=("-y")
@@ -767,9 +952,9 @@ _icon_help()
     noun_aliases=()
 }
 
-_icon_hyper()
+_icon_homebrew()
 {
-    last_command="icon_hyper"
+    last_command="icon_homebrew"
 
     command_aliases=()
 
@@ -783,12 +968,11 @@ _icon_hyper()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
-    flags+=("--version=")
-    two_word_flags+=("--version")
-    two_word_flags+=("-v")
     flags+=("--yes")
     flags+=("-y")
 
@@ -813,10 +997,12 @@ _icon_ipython()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--extra-pip-options=")
     two_word_flags+=("--extra-pip-options")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--profile-dir=")
     two_word_flags+=("--profile-dir")
     flags+=("--python=")
@@ -824,6 +1010,36 @@ _icon_ipython()
     flags+=("--sudo")
     flags+=("--uninstall")
     flags+=("--user")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_jj()
+{
+    last_command="icon_jj"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--global")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("--yes")
+    flags+=("-y")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -846,10 +1062,12 @@ _icon_jupyter_book()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--extra-pip-options=")
     two_word_flags+=("--extra-pip-options")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--python=")
     two_word_flags+=("--python")
     flags+=("--uninstall")
@@ -876,12 +1094,14 @@ _icon_jupyterlab_vim()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--disable")
     flags+=("--enable")
     flags+=("--extra-pip-options=")
     two_word_flags+=("--extra-pip-options")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--python=")
     two_word_flags+=("--python")
     flags+=("--sudo")
@@ -909,12 +1129,11 @@ _icon_keepassxc()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
-    flags+=("--version=")
-    two_word_flags+=("--version")
-    two_word_flags+=("-v")
     flags+=("--yes")
     flags+=("-y")
 
@@ -923,9 +1142,9 @@ _icon_keepassxc()
     noun_aliases=()
 }
 
-_icon_ldc()
+_icon_keyboard()
 {
-    last_command="icon_ldc"
+    last_command="icon_keyboard"
 
     command_aliases=()
 
@@ -937,23 +1156,43 @@ _icon_ldc()
     flags_with_completion=()
     flags_completion=()
 
-    flags+=("--detach")
-    flags+=("-d")
-    flags+=("--docker-in-docker")
-    flags+=("--dry-run")
-    flags+=("--extra-port-mappings=")
-    two_word_flags+=("--extra-port-mappings")
-    flags+=("--mount-home")
-    flags+=("-m")
-    flags+=("--password=")
-    two_word_flags+=("--password")
-    two_word_flags+=("-P")
-    flags+=("--port=")
-    two_word_flags+=("--port")
-    two_word_flags+=("-p")
-    flags+=("--user=")
-    two_word_flags+=("--user")
-    two_word_flags+=("-u")
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_kvm()
+{
+    last_command="icon_kvm"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("-u")
+    flags+=("--yes")
+    flags+=("-y")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -974,10 +1213,13 @@ _icon_neovim()
     flags_with_completion=()
     flags_completion=()
 
+    flags+=("--brew")
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("--yes")
     flags+=("-y")
@@ -1003,9 +1245,40 @@ _icon_nushell()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_perf()
+{
+    last_command="icon_perf"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("--yes")
+    flags+=("-y")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -1028,12 +1301,14 @@ _icon_pytorch()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--cuda-version=")
     two_word_flags+=("--cuda-version")
     flags+=("--extra-pip-options=")
     two_word_flags+=("--extra-pip-options")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--python=")
     two_word_flags+=("--python")
     flags+=("--uninstall")
@@ -1060,6 +1335,7 @@ _icon_pytype()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--dest-dir=")
     two_word_flags+=("--dest-dir")
     two_word_flags+=("-d")
@@ -1067,6 +1343,7 @@ _icon_pytype()
     two_word_flags+=("--extra-pip-options")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--python=")
     two_word_flags+=("--python")
     flags+=("--uninstall")
@@ -1093,8 +1370,10 @@ _icon_rip()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("--yes")
     flags+=("-y")
@@ -1122,10 +1401,12 @@ _icon_rust()
     two_word_flags+=("--cargo-home")
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
     flags+=("--link-to-dir=")
     two_word_flags+=("--link-to-dir")
+    flags+=("--no-backup")
     flags+=("--path")
     flags+=("-p")
     flags+=("--rustup-home=")
@@ -1156,6 +1437,7 @@ _icon_spark()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--directory=")
     two_word_flags+=("--directory")
     two_word_flags+=("-d")
@@ -1163,6 +1445,8 @@ _icon_spark()
     two_word_flags+=("--hadoop-version")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--interactive")
+    flags+=("--no-backup")
     flags+=("--spark-version=")
     two_word_flags+=("--spark-version")
     flags+=("--uninstall")
@@ -1191,6 +1475,7 @@ _icon_ssh_client()
     flags+=("-c")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
 
     must_have_one_flag=()
@@ -1214,8 +1499,10 @@ _icon_ssh_server()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("--yes")
     flags+=("-y")
@@ -1239,6 +1526,9 @@ _icon_update()
     flags_with_completion=()
     flags_completion=()
 
+    flags+=("--install-dir=")
+    two_word_flags+=("--install-dir")
+    two_word_flags+=("-d")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -1281,12 +1571,74 @@ _icon_visual_studio_code()
 
     flags+=("--config")
     flags+=("-c")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
+    flags+=("--no-backup")
     flags+=("--uninstall")
     flags+=("--user-dir=")
     two_word_flags+=("--user-dir")
     two_word_flags+=("-d")
+    flags+=("--yes")
+    flags+=("-y")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_waveterm()
+{
+    last_command="icon_waveterm"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("--yes")
+    flags+=("-y")
+
+    must_have_one_flag=()
+    must_have_one_noun=()
+    noun_aliases=()
+}
+
+_icon_yazi()
+{
+    last_command="icon_yazi"
+
+    command_aliases=()
+
+    commands=()
+
+    flags=()
+    two_word_flags=()
+    local_nonpersistent_flags=()
+    flags_with_completion=()
+    flags_completion=()
+
+    flags+=("--config")
+    flags+=("-c")
+    flags+=("--copy")
+    flags+=("--global")
+    flags+=("--install")
+    flags+=("-i")
+    flags+=("--no-backup")
+    flags+=("--uninstall")
+    flags+=("-u")
     flags+=("--yes")
     flags+=("-y")
 
@@ -1313,15 +1665,12 @@ _icon_zellij()
     two_word_flags+=("--bin-dir")
     flags+=("--config")
     flags+=("-c")
-    flags+=("--extra-pip-options=")
-    two_word_flags+=("--extra-pip-options")
+    flags+=("--copy")
     flags+=("--install")
     flags+=("-i")
-    flags+=("--python=")
-    two_word_flags+=("--python")
+    flags+=("--no-backup")
     flags+=("--sudo")
     flags+=("--uninstall")
-    flags+=("--user")
 
     must_have_one_flag=()
     must_have_one_noun=()
@@ -1340,6 +1689,7 @@ _icon_root_command()
         command_aliases+=("alac")
         aliashash["alac"]="alacritty"
     fi
+    commands+=("arrowdb")
     commands+=("atuin")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
         command_aliases+=("atuin")
@@ -1362,6 +1712,12 @@ _icon_root_command()
         aliashash["byteh"]="bytehound"
     fi
     commands+=("completion")
+    commands+=("data")
+    if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
+        command_aliases+=("d")
+        aliashash["d"]="data"
+    fi
+    commands+=("deno")
     commands+=("docker")
     commands+=("download_github_release")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
@@ -1372,6 +1728,7 @@ _icon_root_command()
         command_aliases+=("github_release")
         aliashash["github_release"]="download_github_release"
     fi
+    commands+=("dropbox")
     commands+=("firenvim")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
         command_aliases+=("fvim")
@@ -1383,24 +1740,35 @@ _icon_root_command()
         command_aliases+=("gmd")
         aliashash["gmd"]="ganymede"
     fi
+    commands+=("ghostty")
+    if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
+        command_aliases+=("ghost")
+        aliashash["ghost"]="ghostty"
+    fi
     commands+=("git")
     commands+=("golang")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
         command_aliases+=("go")
         aliashash["go"]="golang"
     fi
+    commands+=("gopass")
     commands+=("helix")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
-        command_aliases+=("nvim")
-        aliashash["nvim"]="helix"
+        command_aliases+=("hx")
+        aliashash["hx"]="helix"
     fi
     commands+=("help")
-    commands+=("hyper")
+    commands+=("homebrew")
+    if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
+        command_aliases+=("brew")
+        aliashash["brew"]="homebrew"
+    fi
     commands+=("ipython")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
         command_aliases+=("ipy")
         aliashash["ipy"]="ipython"
     fi
+    commands+=("jj")
     commands+=("jupyter_book")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
         command_aliases+=("jb")
@@ -1418,7 +1786,12 @@ _icon_root_command()
         aliashash["jvim"]="jupyterlab_vim"
     fi
     commands+=("keepassxc")
-    commands+=("ldc")
+    commands+=("keyboard")
+    if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
+        command_aliases+=("kb")
+        aliashash["kb"]="keyboard"
+    fi
+    commands+=("kvm")
     commands+=("neovim")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
         command_aliases+=("nvim")
@@ -1429,6 +1802,7 @@ _icon_root_command()
         command_aliases+=("nu")
         aliashash["nu"]="nushell"
     fi
+    commands+=("perf")
     commands+=("pytorch")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
         command_aliases+=("torch")
@@ -1471,6 +1845,12 @@ _icon_root_command()
         command_aliases+=("vscode")
         aliashash["vscode"]="visual_studio_code"
     fi
+    commands+=("waveterm")
+    if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
+        command_aliases+=("wave")
+        aliashash["wave"]="waveterm"
+    fi
+    commands+=("yazi")
     commands+=("zellij")
     if [[ -z "${BASH_VERSION:-}" || "${BASH_VERSINFO[0]:-}" -gt 3 ]]; then
         command_aliases+=("z")
