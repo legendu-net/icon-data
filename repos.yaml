@@ -1,0 +1,6 @@
+fish:
+  url: https://github.com/legendu-net/fish.git
+  branch: main
+nvim:
+  url: https://github.com/legendu-net/AstroNvim_template.git
+  branch: main
