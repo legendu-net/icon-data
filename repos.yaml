@@ -1,5 +1,5 @@
 agents:
-  url: https://github.com/legendu-net/agents.git
+  url: git@github.com:legendu-net/agents.git
   branch: main
   dest: ~/.agents
 fish:
