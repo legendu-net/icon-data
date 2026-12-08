@@ -1,0 +1,62 @@
+roots = ['$HOME']
+dirignore = [
+    # Build artifacts, caches, and dependencies (anywhere)
+    '**/node_modules/**',
+    '**/vendor/**',
+    '**/.venv/**',
+    '**/venv/**',
+    '**/.m2/**',
+    '**/.gradle/**',
+    '**/.cargo/**',
+    '**/.kotlin/**',
+    '**/.java/**',
+    '**/.zen/**',
+    '**/.bun/**',
+    '**/.android/**',
+    '**/.config/Google/**',
+    '**/.config/JetBrains/**',
+    '**/target/**',
+    '**/build/**',
+    '**/dist/**',
+    '**/.next/**',
+    '**/.nuxt/**',
+    '**/.cache/**',
+    '**/.local/**',
+    '**/.pytest_cache/**',
+    '**/.idea/**',
+    '**/.vscode/**',
+    '**/.terraform/**',
+    '**/.docker/**',
+
+    # Non-repo, cloud, app-data, and backup directories
+    '**/gdrive/**',
+    '**/Dropbox/**',
+    '**/.dropbox/**',
+    '**/.dropbox-dist/**',
+    '**/go/**',
+    '**/.rustup/**',
+    '**/.var/**',
+    '**/.homebrew/**',
+    '**/.npm/**',
+    '**/.mozilla/**',
+    '**/.browserclaw/**',
+    '**/.browseros/**',
+    '**/.paseo/**',
+    '**/.xwechat/**',
+    '**/winboat/**',
+    '**/.winboat/**',
+    '**/Downloads/**',
+    '**/Pictures/**',
+    '**/Documents/**',
+    '**/Applications/**',
+    '**/.config/icon-data_*',
+    '**/.agents/**',
+]
+only = 'dirty'
+maxWorkers = 8
+debug = false
+no-telemetry = true
+version = 1
+
+[output]
+type = 'interactive'
