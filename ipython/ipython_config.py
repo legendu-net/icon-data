@@ -1,6 +1,6 @@
 import sys
 
-c = get_config()
+c = get_config()  # noqa: F821
 c.AliasManager.user_aliases = [
     ("cpi", "cp -ir"),
     # du
