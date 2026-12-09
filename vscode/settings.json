@@ -13,14 +13,14 @@
     "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
     "keyboard.dispatch": "keyCode",
     "workbench.startupEditor": "newUntitledFile",
-    "workbench.colorTheme": "Default Dark+",
+    "workbench.colorTheme": "Dark+",
     "workbench.editorAssociations": [
         {
             "viewType": "jupyter.notebook.ipynb",
             "filenamePattern": "*.ipynb"
         }
     ],
-    "extensions.autoUpdate": false,
+    "extensions.autoUpdate": "off",
     "python.terminal.activateEnvironment": false,
     "autoDocstring.docstringFormat": "sphinx",
     "rust-analyzer.inlayHints.parameterHints": true,
