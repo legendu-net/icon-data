@@ -60,3 +60,7 @@ Host *
 # make connection alive
     ServerAliveInterval 10
     ServerAliveCountMax 3
+
+Match exec "test -S /run/user/%i/ssh-agent.socket"
+    IdentityAgent /run/user/%i/ssh-agent.socket
+
